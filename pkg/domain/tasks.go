@@ -142,6 +142,18 @@ func (t Tasks) SortByCompletionStatus() Tasks {
 	return sortedTasks
 }
 
+func (t Tasks) SortByPriority() Tasks {
+	sortedTasks := make(Tasks, len(t))
+	copy(sortedTasks, t)
+
+	sort.SliceStable(sortedTasks, func(i, j int) bool {
+		taskI := sortedTasks[i]
+		taskJ := sortedTasks[j]
+		return taskI.GetPriority() < taskJ.GetPriority()
+	})
+	return sortedTasks
+}
+
 // SortTasksByCompletionStatus sorts tasks by completion status.
 // Incomplete tasks are placed at the top, completed and deleted tasks at the bottom.
 // The original order is preserved within each group (stable sort).

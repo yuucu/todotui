@@ -69,6 +69,10 @@ func TestDefaultAppConfig(t *testing.T) {
 		t.Errorf("Default theme = %s, expected catppuccin", config.Theme)
 	}
 
+	if config.SortOrder != "file" {
+		t.Errorf("Default sort = %s, expected file", config.SortOrder)
+	}
+
 	// 優先度レベルのデフォルト値
 	expectedPriorities := []string{"", "A", "B", "C", "D"}
 	if len(config.PriorityLevels) != len(expectedPriorities) {
@@ -110,6 +114,7 @@ func TestValidateAndFixConfig(t *testing.T) {
 	t.Run("valid config unchanged", func(t *testing.T) {
 		config := AppConfig{
 			Theme:          "catppuccin",
+			SortOrder:      "file",
 			PriorityLevels: []string{"", "A", "B", "C", "D"},
 			UI: UIConfig{
 				LeftPaneRatio:     0.4,
@@ -126,6 +131,9 @@ func TestValidateAndFixConfig(t *testing.T) {
 
 		if result.Theme != "catppuccin" {
 			t.Errorf("Theme = %s, expected catppuccin", result.Theme)
+		}
+		if result.SortOrder != "file" {
+			t.Errorf("SortOrder = %s, expected file", result.SortOrder)
 		}
 		if result.UI.LeftPaneRatio != 0.4 {
 			t.Errorf("LeftPaneRatio = %f, expected 0.4", result.UI.LeftPaneRatio)
@@ -157,6 +165,18 @@ func TestValidateAndFixConfig(t *testing.T) {
 			if result.Theme != theme {
 				t.Errorf("Theme %s should be valid, but got %s", theme, result.Theme)
 			}
+		}
+	})
+
+	t.Run("invalid sort fixed", func(t *testing.T) {
+		config := AppConfig{
+			SortOrder: "invalid-sort",
+		}
+
+		result := validateAndFixConfig(config)
+
+		if result.SortOrder != "file" {
+			t.Errorf("Invalid sort should fallback to file, got %s", result.SortOrder)
 		}
 	})
 

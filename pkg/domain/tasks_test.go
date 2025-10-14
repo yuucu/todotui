@@ -275,6 +275,32 @@ func TestTasks_SortByCompletionStatus_DoesNotModifyOriginal(t *testing.T) {
 	}
 }
 
+func TestTasks_SortByPriority_MixedTasks(t *testing.T) {
+	taskList := todotxt.TaskList{
+		createTestTask("(T) First task", false),
+		createTestTask("(O) Second task", true),
+		createTestTask("(D) Third task", false),
+		createTestTask("(O) Forth task", true),
+	}
+
+	tasks := NewTasks(taskList)
+	result := tasks.SortByPriority()
+	expectedOrder := []string{
+		"(D) Third task",
+		"(O) Second task",
+		"(O) Forth task",
+		"(T) First task",
+	}
+
+	for i, expected := range expectedOrder {
+		task := result.Get(i)
+		if !strings.Contains(task.String(), expected) {
+			t.Errorf("Task %d: expected to contain '%s', got '%s'",
+				i, expected, task.String())
+		}
+	}
+}
+
 // 既存のテスト（後方互換性のため）
 
 func TestSortTasksByCompletionStatus_EmptyList(t *testing.T) {
