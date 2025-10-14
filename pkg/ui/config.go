@@ -40,6 +40,9 @@ type AppConfig struct {
 	// Theme settings
 	Theme string `mapstructure:"theme"`
 
+	// Sort settings
+	SortOrder string `mapstructure:"sort"`
+
 	// Priority levels configuration
 	PriorityLevels []string `mapstructure:"priority_levels"`
 
@@ -78,6 +81,7 @@ type LoggingConfig struct {
 func DefaultAppConfig() AppConfig {
 	return AppConfig{
 		Theme:           "catppuccin",
+		SortOrder:       "file",
 		PriorityLevels:  []string{"", "A", "B", "C", "D"},
 		DefaultTodoFile: "", // No default file, must be specified explicitly
 		UI: UIConfig{
@@ -199,6 +203,19 @@ func validateAndFixConfig(config AppConfig) AppConfig {
 	}
 	if !isValidTheme {
 		config.Theme = "catppuccin"
+	}
+
+	// Validate sort
+	validSortOrders := []string{"file", "priority"}
+	isValidSortOrder := false
+	for _, sortOrder := range validSortOrders {
+		if config.SortOrder == sortOrder {
+			isValidSortOrder = true
+			break
+		}
+	}
+	if !isValidSortOrder {
+		config.SortOrder = "file"
 	}
 
 	// Validate priority levels

@@ -23,6 +23,15 @@
 theme: catppuccin
 
 # =====================================
+# Sort Order Settings
+# =====================================
+# Define the sort order
+# Available orders
+#   - file      (default, order in file)
+#   - priority  (order by priority)
+sort: priority
+
+# =====================================
 # Priority Level Settings
 # =====================================
 # Define custom priority levels for your tasks

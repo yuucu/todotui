@@ -211,6 +211,10 @@ func (m *Model) refreshTaskList() {
 
 	// ソート処理をdomainの新しいTasks型に委譲
 	sortedTasks := filteredTasks.SortByCompletionStatus()
+	switch m.appConfig.SortOrder {
+	case "priority":
+		sortedTasks = sortedTasks.SortByPriority()
+	}
 	filteredTasks = sortedTasks
 
 	// Convert tasks to display strings and track completion status
